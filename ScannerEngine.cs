@@ -31,7 +31,7 @@ namespace WebVulnerabilityScanner
         // ==================== СТАТИСТИКА ====================
         public int TotalAttacks { get; private set; } = 0;
         public int SuccessfulAttacks { get; private set; } = 0;
-        public List<HackedData> HackedData { get; private set; } = new List<HackedData>();
+        public List<HackedData> HackedDataList { get; private set; } = new List<HackedData>();
         public List<ShellInfo> UploadedShells { get; private set; } = new List<ShellInfo>();
         public List<BackdoorInfo> ActiveBackdoors { get; private set; } = new List<BackdoorInfo>();
         public Dictionary<string, object> ExtractedDatabases { get; private set; } = new Dictionary<string, object>();
@@ -3129,7 +3129,7 @@ namespace WebVulnerabilityScanner
                         OnAttackProgress?.Invoke($"✅ Версия БД: {version}");
                         results.Add($"DB Version: {version}");
                         
-                        HackedData.Add(new HackedData
+                        HackedDataList.Add(new HackedData
                         {
                             Type = "SQL",
                             Data = $"DB Version: {version}",
